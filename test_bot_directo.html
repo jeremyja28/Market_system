@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Bot Directo</title>
+</head>
+<body>
+    <h1>Test del Botón del Chatbot</h1>
+    <p>Si ves un botón morado abajo a la derecha, el widget funciona.</p>
+
+    <!-- Widget del chatbot - VERSIÓN SIMPLIFICADA -->
+    <style>
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99999;
+        }
+
+        .chatbot-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-toggle-btn img {
+            width: 35px;
+            height: 35px;
+        }
+    </style>
+
+    <div class="chatbot-container">
+        <button class="chatbot-toggle-btn" onclick="alert('¡Botón funcionando!')">
+            <img src="Icono_chat_bot.png" alt="Bot" onerror="this.style.display='none'; this.parentElement.innerHTML='🤖'">
+        </button>
+    </div>
+
+    <script>
+        console.log('✅ Script cargado');
+        console.log('Botón:', document.querySelector('.chatbot-toggle-btn'));
+        
+        window.addEventListener('load', function() {
+            const btn = document.querySelector('.chatbot-toggle-btn');
+            if (btn) {
+                console.log('✅ Botón encontrado en el DOM');
+                console.log('Posición:', window.getComputedStyle(btn).position);
+                console.log('Bottom:', window.getComputedStyle(btn).bottom);
+                console.log('Right:', window.getComputedStyle(btn).right);
+            } else {
+                console.error('❌ Botón NO encontrado');
+            }
+        });
+    </script>
+</body>
+</html>
